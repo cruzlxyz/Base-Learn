@@ -1,87 +1,167 @@
 # Base-Learn
-Educational docs inspired by Base Learn
-# 🧠 Learn to Build Smart Contracts and Onchain Apps on Base Sepolia
 
-Welcome to **Base-Learn** — a step-by-step, hands-on tutorial to build, deploy, and interact with smart contracts using **Remix IDE** and the **Base Sepolia testnet**. Follow the lessons in order; each step links directly to the file in this repository so you can open, copy, and run the code in Remix.
+**A hands-on Solidity curriculum for building and deploying smart contracts on Base Sepolia.**
 
----
+Learn Solidity from the ground up with small, focused contracts: storage, mappings, structs, inheritance, errors, imports, ERC-20, ERC-721, and deployment. Every lesson is a standalone file you can open in Remix, compile, and deploy without a local toolchain.
 
-## 💧 Base Sepolia Faucet Links
-
-Before starting, make sure you have test ETH for the **Base Sepolia** network. You’ll need it to deploy contracts and interact via Remix.
-
-Claim free Base Sepolia ETH from one of these trusted faucets:
-
-1. [Alchemy Base Sepolia Faucet](https://www.alchemy.com/faucets/base-sepolia)
-2. [Chainstack Faucet](https://faucet.chainstack.com/)
-3. [Optimism Console Faucet](https://console.optimism.io/faucet)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.30-363636?logo=solidity)](https://soliditylang.org/)
+[![Network](https://img.shields.io/badge/Network-Base%20Sepolia-0052FF)](https://docs.base.org/)
+[![IDE](https://img.shields.io/badge/IDE-Remix-5B5BFF)](https://remix.ethereum.org/)
 
 ---
 
-## 🔁 How to use this tutorial (quick)
+## Table of contents
 
-1. Open Remix: [https://remix.ethereum.org](https://remix.ethereum.org)
-2. Click the file link in the step below to open the source on GitHub.
-3. Copy the contract code from GitHub and paste a new file in Remix (create a file with the same name).
-4. Compile in Remix, connect MetaMask (set network to Base Sepolia), then deploy and interact.
-
-> Tip: If a file name contains spaces, GitHub will show it properly — use the link to view the raw file content.
-
----
-
-## 📖 Step-by-step lessons
-
-Click a step to open the file in your repo.
-
-1. [**AddressBook.sol**](https://github.com/sntacruzz/Base-Learn/blob/main/AddressBook.sol) — basic wallet/address book contract.
-2. [**Control Structures**](https://github.com/sntacruzz/Base-Learn/blob/main/Control%20Structures) — conditionals, loops, and flow control in Solidity.
-3. [**Arrays**](https://github.com/sntacruzz/Base-Learn/blob/main/Arrays.ts) — working with arrays (dynamic, fixed-size, arrays of structs).
-4. [**Storage**](https://github.com/sntacruzz/Base-Learn/blob/main/Storage%20in%20Solidity) — storage vs memory, gas implications, layout.
-5. [**Mappings**](https://github.com/sntacruzz/Base-Learn/blob/main/The%20Mapping%20Type) — how to use mappings for key-value storage.
-6. [**Inheritance**](https://github.com/sntacruzz/Base-Learn/blob/main/Inheritance) — contract inheritance and visibility.
-7. [**Structs**](https://github.com/sntacruzz/Base-Learn/blob/main/Structs) — defining and using structs in Solidity.
-8. [**Error**](https://github.com/sntacruzz/Base-Learn/blob/main/Error) — error handling with `require`, `revert`, and custom errors.
-9. [**Keyword**](https://github.com/sntacruzz/Base-Learn/blob/main/The%20New%20Keyword%20Other%20Contract) — using `new` and interacting with other contracts ("The New Keyword Other Contract").
-10. [**Imports**](https://github.com/sntacruzz/Base-Learn/blob/main/Import) — modularizing contracts using `import` statements.
-11. [**ERC721**](https://github.com/sntacruzz/Base-Learn/blob/main/ERC721) — an example NFT implementation and how to mint/interact.
-12. [**Minimal**](https://github.com/sntacruzz/Base-Learn/blob/main/Minimal) — minimal contract to demonstrate the deployment flow.
-13. [**ERC20**](https://github.com/sntacruzz/Base-Learn/blob/main/ERC20) — basic ERC20 token implementation and testing.
+- [What you will learn](#what-you-will-learn)
+- [Quick start](#quick-start)
+- [Lessons](#lessons)
+- [Repository layout](#repository-layout)
+- [Remix workflow](#remix-workflow)
+- [Base Sepolia faucets](#base-sepolia-faucets)
+- [Troubleshooting](#troubleshooting)
+- [Next steps](#next-steps)
+- [Support](#support)
 
 ---
 
-## 🪙 Learn to Mint NFTs on Base
+## What you will learn
 
-For a complete guide on how to mint NFTs on Base Sepolia, check out:
-👉 [Base Learn Docs — Mint NFTs on Base](https://docs.base.org/learn/welcome)
+- Solidity syntax, types, functions, and visibility
+- Storage vs. memory and gas-aware design
+- Mappings, arrays, structs, and custom errors
+- Inheritance, abstract contracts, and imports
+- Contract-to-contract interaction with `new`
+- ERC-20 and ERC-721 fundamentals
+- Deploying and testing contracts on Base Sepolia with Remix
 
----
-
-## 🛠 Remix-specific steps (detailed)
-
-1. Open Remix: [https://remix.ethereum.org](https://remix.ethereum.org)
-2. In the left panel, click the **File Explorers** → **+** to create a new file.
-3. Name the new file exactly as the lesson file (e.g. `AddressBook.sol`).
-4. Open the corresponding GitHub link above and copy the contract code.
-5. Paste into the new Remix file, save, then go to the **Solidity Compiler** plugin and compile.
-6. Open **Deploy & Run Transactions**, choose **Injected Provider - MetaMask**, set network to **Base Sepolia** in MetaMask.
-7. Deploy contract and interact via Remix UI.
+> **Educational purpose only.** These contracts are teaching examples, not audited production code. Do not deploy them with real funds.
 
 ---
 
-## 🔎 Troubleshooting & tips
+## Quick start
 
-* If compilation fails, check the Solidity version in the file's pragma and set the same compiler version in Remix.
-* For contracts that import other files, paste the imported contract(s) as separate files in Remix with the same relative paths.
-* If MetaMask doesn’t show Base Sepolia, add it manually in MetaMask’s network settings (RPC URL for Base Sepolia may vary; use a trusted RPC provider or the Base docs).
+1. Open [Remix IDE](https://remix.ethereum.org).
+2. Pick a lesson below and open its source file.
+3. Create a file in Remix with the same name, paste the code, and compile with **Solidity 0.8.30**.
+4. In **Deploy & Run Transactions**, select **Injected Provider - MetaMask** and switch MetaMask to **Base Sepolia**.
+5. Deploy, then call the contract functions from the Remix panel.
+
+No installation, no Hardhat, no Node.js required.
 
 ---
 
-## 📚 Next steps
+## Lessons
 
-* After finishing all lessons, try combining them: build a dApp where an ERC20 token and an ERC721 interact (for example, paying fees to mint NFTs).
-* Learn deployment scripting with Hardhat once you’re comfortable with Remix.
+Work through the lessons in order. Each file is at the repository root.
 
-## ☕ Support & Donations
-If this tutorial helped you, consider sending a small donation to support more educational content:
+| # | Lesson | File | What it covers |
+|---:|---|---|---|
+| 01 | Address book | [`AddressBook.sol`](AddressBook.sol) | `Ownable`, mappings, access control |
+| 02 | Control structures | [`Control Structures`](Control%20Structures) | `if`/`else`, loops, custom errors |
+| 03 | Arrays | [`Arrays`](Arrays) | Fixed and dynamic arrays, `push`/`pop` |
+| 04 | Storage | [`Storage in Solidity`](Storage%20in%20Solidity) | Storage vs. memory, packing, gas |
+| 05 | Mappings | [`The Mapping Type`](The%20Mapping%20Type) | Nested mappings and lookups |
+| 06 | Inheritance | [`Inheritance`](Inheritance) | Abstract contracts, `override`, `super` |
+| 07 | Structs | [`Structs`](Structs) | Struct definitions and arrays of structs |
+| 08 | Errors | [`Error`](Error) | `require`, `revert`, custom errors |
+| 09 | Contract factories | [`The New Keyword Other Contract`](The%20New%20Keyword%20Other%20Contract) | Creating contracts with `new` |
+| 10 | Imports | [`Import`](Import) | Local imports and libraries |
+| 11 | ERC-20 | [`ERC20`](ERC20) | Fungible tokens and weighted voting |
+| 12 | ERC-721 | [`ERC721`](ERC721) | NFT minting and interfaces |
+| 13 | Minimal token | [`Minimal`](Minimal) | Smallest useful token contract |
+| 14 | Testnet deployment | [`Deploying to a Testnet`](Deploying%20to%20a%20Testnet) | Safe math and deployment flow |
 
+### Notes on file names
+
+Some lesson files intentionally have **no `.sol` extension**, and some names contain spaces. When copying into Remix, create a file with a matching name such as `ControlStructures.sol` — the exact name in Remix does not affect compilation.
+
+The `Import` lesson depends on [`SillyStringUtils.sol`](SillyStringUtils.sol). Add both files to Remix and keep them in the same folder so the relative import resolves.
+
+---
+
+## Repository layout
+
+```text
+Base-Learn/
+├── AddressBook.sol
+├── Arrays
+├── Control Structures
+├── Deploying to a Testnet
+├── ERC20
+├── ERC721
+├── Error
+├── Import
+├── Inheritance
+├── Minimal
+├── README.md
+├── SillyStringUtils.sol
+├── Storage in Solidity
+├── Structs
+├── The Mapping Type
+└── The New Keyword Other Contract
+```
+
+---
+
+## Remix workflow
+
+1. Open [remix.ethereum.org](https://remix.ethereum.org).
+2. In **File Explorer**, create a new file with the lesson name.
+3. Paste the lesson source and save.
+4. Open the **Solidity Compiler** plugin and select compiler **0.8.30** (or the version required by the file's `pragma`).
+5. Compile the contract.
+6. Open **Deploy & Run Transactions**.
+7. Choose **Injected Provider - MetaMask**.
+8. In MetaMask, select **Base Sepolia**. If it is missing, add the network manually using the current RPC details from the [Base docs](https://docs.base.org/).
+9. Deploy and interact with the contract in the Remix panel.
+
+For lessons with imports, create every imported file in Remix before compiling.
+
+---
+
+## Base Sepolia faucets
+
+You need test ETH to deploy on Base Sepolia.
+
+- [Alchemy Base Sepolia faucet](https://www.alchemy.com/faucets/base-sepolia)
+- [Chainstack faucet](https://faucet.chainstack.com/)
+- [Optimism Superchain faucet](https://console.optimism.io/faucet)
+
+Base Sepolia chain ID: **84532**.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Source file requires different compiler version` | Match Remix's compiler to the file's `pragma` (usually `0.8.30`). |
+| `File not found` / unresolved import | Add the imported file to Remix at the same relative path. |
+| MetaMask does not list Base Sepolia | Add the network manually using the current RPC settings from the Base docs. |
+| Transaction stuck or fails | Confirm you are on Base Sepolia, have test ETH, and are not sending value by mistake. |
+| Contract deploys but calls revert | Check the function's access control and read the custom error message in the Remix console. |
+
+---
+
+## Next steps
+
+- Combine lessons: build an ERC-20 that charges a fee to mint an ERC-721.
+- Move from Remix to a local workflow with **Foundry** or **Hardhat**.
+- Write tests before deploying: unit tests, fuzz tests, and fork tests.
+- Study common Solidity pitfalls: reentrancy, access control, integer issues, and oracle manipulation.
+
+---
+
+## Support
+
+If this repository helped you learn, you can support future educational content:
+
+```text
 0x5629AEA7C12097bB4aF9920577Dcd5fC33D3f77e (cruzl.eth)
+```
+
+---
+
+<p align="center">
+  Built for learning. Keep shipping.
+</p>
